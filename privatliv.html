@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privatlivspolitik – Link Check</title>
+  <link rel="icon" href="icons/icon32.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #e8f4fa;
+      background: radial-gradient(circle at 50% 0%, #16314a 0%, #0b1626 60%);
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+    }
+    .side { max-width: 760px; margin: 0 auto; }
+    .top { display: flex; align-items: center; gap: 14px; }
+    .top img { width: 56px; filter: drop-shadow(0 0 12px rgba(63, 230, 255, 0.4)); }
+    .tilbage { color: #9fc3d6; font-size: 0.9rem; text-decoration: none; }
+    .tilbage:hover { color: #c4fcff; }
+    h1 { font-size: 2rem; margin: 18px 0 8px; }
+    .intro { color: #9fc3d6; line-height: 1.6; margin: 0 0 28px; }
+
+    .adresse-boks {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(63, 230, 255, 0.25);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+    .adresse-boks h2 { margin: 0 0 10px; font-size: 1.2rem; }
+    .adresse {
+      font-family: Consolas, monospace;
+      font-size: 1.05rem;
+      background: #0e2034;
+      padding: 10px 12px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+    .adresse .dom { color: #0b1626; background: #c4fcff; border-radius: 4px; padding: 1px 3px; font-weight: 700; }
+    .adresse-boks p { color: #c4e7f5; line-height: 1.6; margin: 12px 0 0; }
+
+    .kort {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(63, 230, 255, 0.18);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+    .kort-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .kort h3 { margin: 0; font-size: 1.15rem; }
+    .point { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .p1 { background: #fff3cd; color: #4a3500; }
+    .p2 { background: #ffe0b8; color: #5a2d00; }
+    .p3 { background: #f8d7da; color: #7a1010; }
+    .orange { background: #ffe0c2; color: #7a3a00; }
+    .blaa { background: #e8f1fd; color: #0b3a6e; }
+    .eksempel {
+      display: inline-block;
+      margin: 10px 0 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.9rem;
+      background: #0e2034;
+      padding: 4px 8px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+    .kort h4 { margin: 12px 0 4px; font-size: 0.9rem; color: #9fc3d6; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kort p { margin: 0; line-height: 1.6; color: #e0eef5; }
+
+    .hvis-klikket {
+      background: rgba(248, 215, 218, 0.08);
+      border: 1px solid rgba(248, 215, 218, 0.35);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-top: 28px;
+    }
+    .hvis-klikket h2 { margin: 0 0 10px; font-size: 1.2rem; }
+    .hvis-klikket ol { margin: 0; padding-left: 20px; line-height: 1.8; color: #e0eef5; }
+    .note { margin-top: 28px; font-size: 0.85rem; color: #7fa2b6; text-align: center; line-height: 1.5; }
+    a { color: #c4fcff; }
+    .kort ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; color: #e0eef5; }
+    .kort li { margin: 4px 0; }
+    .ok { background: #d4edda; color: #1d5a2c; }
+    code { font-family: Consolas, monospace; background: #0e2034; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="side">
+    <div class="top">
+      <img src="icons/logo.svg" alt="Link Check logo">
+      <a class="tilbage" href="index.html">← Tilbage til Link Check</a>
+    </div>
+
+    <h1>Privatlivspolitik</h1>
+    <p class="intro">
+      Gælder for browserudvidelsen <b>Phishing Tjek – Link Check</b> og hjemmesiden Link Check.
+      Senest opdateret: 1. december 2026.
+    </p>
+
+    <div class="adresse-boks">
+      <h2>Kort fortalt</h2>
+      <p style="margin-top: 0;">
+        Phishing Tjek tjekker links <b>på din egen computer</b>. Vi indsamler ingen oplysninger om dig, og der bliver
+        ikke sendt noget til os. Der er ingen konti, ingen sporing, ingen reklamer og ingen cookies.
+        Der er kun to ting, der kontakter andre tjenester: forkortede links, og Google Safe Browsing, hvis du selv slår det til.
+      </p>
+    </div>
+
+    <div class="kort">
+      <div class="kort-top"><h3>Hvem står bag?</h3></div>
+      <p style="margin-top: 8px;">Phishing Tjek er lavet af winterfoxy (GitHub: <a href="https://github.com/vindfoxy-alt">vindfoxy-alt</a>)
+        som et innovationsprojekt på IT-supporteruddannelsen. Spørgsmål om privatliv: <a href="mailto:vindfoxy@gmail.com">vindfoxy@gmail.com</a>.</p>
+    </div>
+
+    <div class="kort">
+      <div class="kort-top"><h3>Det bliver på din computer</h3><span class="point ok">Sendes ikke</span></div>
+      <ul>
+        <li><b>Adresserne på de sider, du åbner.</b> Udvidelsen læser adressen for at tjekke den. Det sker i din browser,
+          og adressen bliver hverken gemt eller sendt videre.</li>
+        <li><b>Billeder af QR-koder.</b> Billedet bliver læst på din computer og bliver aldrig uploadet.</li>
+        <li><b>Sider, du stoler på, statistik og din Google-nøgle</b> (hvis du har en). Gemmes kun i din egen browser
+          (<code>storage.local</code>).</li>
+        <li><b>Dine indstillinger og IT-supportens e-mail</b> til Meld til IT. Gemmes i din browser
+          (<code>storage.sync</code>). Er du logget ind i din browser, kan browseren selv synkronisere dem til dine andre
+          computere via din egen Google- eller Firefox-konto. Vi kan ikke se dem.</li>
+      </ul>
+    </div>
+
+    <div class="kort">
+      <div class="kort-top"><h3>Forkortede links</h3><span class="point p1">Kun når de tjekkes</span></div>
+      <p style="margin-top: 8px;">Når du tjekker et forkortet link (f.eks. bit.ly eller tinyurl), spørger udvidelsen tjenesten,
+        hvor linket fører hen, uden at åbne siden. Tjenesten kan da se din IP-adresse, ligesom hvis du selv havde klikket.
+        Der bliver ikke sendt cookies eller andre oplysninger med.</p>
+    </div>
+
+    <div class="kort">
+      <div class="kort-top"><h3>Google Safe Browsing</h3><span class="point p1">Slået fra som standard</span></div>
+      <p style="margin-top: 8px;">Hvis du selv slår Google Safe Browsing til i indstillingerne med din egen API-nøgle, bliver adressen
+        på de sider, du åbner, og de links, du tjekker, sendt til Google, så Google kan svare, om de står på listen over farlige sider.
+        Google behandler dem efter <a href="https://policies.google.com/privacy">Googles privatlivspolitik</a>.
+        Du kan slå det fra igen når som helst med <b>Fjern nøgle</b>.</p>
+    </div>
+
+    <div class="kort">
+      <div class="kort-top"><h3>Meld til IT</h3></div>
+      <p style="margin-top: 8px;">Knappen åbner bare en færdig e-mail i dit eget e-mailprogram med linket og advarselstegnene.
+        Intet bliver sendt, før du selv trykker send, og e-mailen går kun til den adresse, du har valgt.</p>
+    </div>
+
+    <div class="kort">
+      <div class="kort-top"><h3>Dine rettigheder</h3></div>
+      <p style="margin-top: 8px;">Da vi ikke indsamler oplysninger om dig, har vi ingen data at udlevere, rette eller slette.
+        Alt, hvad udvidelsen gemmer, ligger hos dig, og du kan selv slette det:</p>
+      <ul>
+        <li>Statistik: <b>📊 Statistik → Nulstil statistik</b>.</li>
+        <li>Betroede sider: <b>⚙ Indstillinger → Fjern</b>.</li>
+        <li>Alt på én gang: fjern udvidelsen fra browseren.</li>
+      </ul>
+      <p style="margin-top: 8px;">Du kan altid klage til <a href="https://www.datatilsynet.dk">Datatilsynet</a>.</p>
+    </div>
+
+    <div class="kort">
+      <div class="kort-top"><h3>Hjemmesiden</h3></div>
+      <p style="margin-top: 8px;">Hjemmesiden har ingen cookies, ingen sporing og ingen statistik. Den bliver vist af GitHub Pages,
+        og GitHub kan registrere din IP-adresse af sikkerhedshensyn efter
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs privatlivspolitik</a>.
+        Link-tjekket og quizzen på siden kører i din browser og sender ingenting.</p>
+    </div>
+
+    <p class="note">Koden er åben, så alle kan se, hvad udvidelsen gør: <a href="https://github.com/vindfoxy-alt/link-check">github.com/vindfoxy-alt/link-check</a></p>
+  </div>
+</body>
+</html>
