@@ -60,7 +60,7 @@ Click the cube icon, paste a link and press **Tjek link**:
 
 The extension reads the address of the pages you visit, and looks up where short links lead. All checks happen on your own computer. Your settings, the sites you trust and the statistics are only saved in your own browser, and nothing is sent to us or anyone else. The only exception is Google Safe Browsing: it is off by default, and if you turn it on with your own key, the addresses of pages you open are sent to Google.
 
-Full privacy policy (Danish): [privatliv.html](https://vindfoxy-alt.github.io/link-check/privatliv.html)
+Full privacy policy: [PRIVACY.md](PRIVACY.md) (English) · [privatliv.html](https://vindfoxy-alt.github.io/link-check/privatliv.html) (Danish)
 
 ## Credits
 
