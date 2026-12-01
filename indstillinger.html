@@ -25,11 +25,18 @@
   <p class="forklaring" data-i18n="indstGulForklaring">Røde sider får altid en advarsel med stopskilt. Gule sider får som standard kun et gult ? på ikonet og en lille boks. Slå dette til, hvis du også vil se en advarsel, før en gul side åbner.</p>
 
   <h2>Google Safe Browsing</h2>
-  <p class="forklaring" data-i18n="indstGoogleForklaring">Tjekker også sider mod Googles liste over kendte farlige sider. Kræver en gratis API-nøgle fra Google. Når den er slået til, sendes adressen på de sider, du åbner, til Google.</p>
-  <input type="password" id="noegle" class="felt" placeholder="Indsæt din API-nøgle" data-i18n-placeholder="indstNoegleFelt">
-  <button id="gemNoegle" data-i18n="indstGemNoegle">Gem nøgle</button>
-  <button id="fjernNoegle" data-i18n="indstFjernNoegle">Fjern nøgle</button>
+  <label>
+    <input type="checkbox" id="brugGoogle">
+    <span data-i18n="indstBrugGoogle">Brug Google Safe Browsing</span>
+  </label>
+  <p class="forklaring" data-i18n="indstGoogleForklaring2">Tjekker også sider mod Googles liste over kendte farlige sider. Når det er slået til, sendes adressen på de sider, du åbner, og de links, du tjekker, til Google. Slået fra som standard.</p>
   <p id="noegleStatus" class="forklaring"></p>
+  <details style="margin-top: 8px; font-size: 0.85rem;">
+    <summary data-i18n="indstEgenNoegle">Har du din egen API-nøgle?</summary>
+    <input type="password" id="noegle" class="felt" placeholder="Indsæt din API-nøgle" data-i18n-placeholder="indstNoegleFelt">
+    <button id="gemNoegle" data-i18n="indstGemNoegle">Gem nøgle</button>
+    <button id="fjernNoegle" data-i18n="indstFjernNoegle">Fjern nøgle</button>
+  </details>
 
   <h2 data-i18n="meldOverskrift">Meld til IT</h2>
   <p class="forklaring" data-i18n="indstEmailForklaring">E-mailadressen, som Meld til IT-knappen på advarselssiden skriver til, f.eks. din skoles eller arbejdsplads' IT-support. Lad den være tom, hvis du selv vil skrive modtageren.</p>

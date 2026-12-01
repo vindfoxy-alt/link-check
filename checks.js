@@ -1,6 +1,11 @@
 // Virker i både Chrome-browsere og Firefox: Firefox bruger "browser", Chrome "chrome"
 const api = globalThis.browser ?? globalThis.chrome;
 
+// Indbygget Google Safe Browsing-nøgle, så brugerne ikke selv skal lave en.
+// Den bruges KUN, hvis brugeren selv sætter flueben i "Brug Google Safe Browsing" i indstillingerne.
+// Brug en nøgle, der kun må bruge Safe Browsing API (se guiden). Tom = ingen indbygget nøgle.
+const INDBYGGET_NOEGLE = "";
+
 // Oversættelse: dansk står direkte i koden. Er browseren ikke dansk, hentes teksten
 // fra _locales/en/messages.json. {1}, {2} bliver erstattet med værdierne bagefter.
 function t(noegle, dansk, ...vaerdier) {
@@ -167,8 +172,9 @@ async function findDestination(link) {
 async function tjekSafeBrowsing(link) {
   if (!api || !api.storage) return null;                              // hjemmesiden har ingen nøgle
 
-  const gemt = await api.storage.local.get({ safeBrowsingNoegle: "" });
-  const noegle = gemt.safeBrowsingNoegle;
+  const gemt = await api.storage.local.get({ safeBrowsingNoegle: "", brugGoogle: false });
+  let noegle = gemt.safeBrowsingNoegle;                                 // brugerens egen nøgle vinder
+  if (!noegle && gemt.brugGoogle) noegle = INDBYGGET_NOEGLE;            // ellers den indbyggede, hvis slået til
   if (!noegle) return null;                                             // ingen nøgle = slået fra
 
   const fuldtLink = link.startsWith("http") ? link : "https://" + link;
@@ -179,7 +185,7 @@ async function tjekSafeBrowsing(link) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          client: { clientId: "phishing-tjek", clientVersion: "1.6" },
+          client: { clientId: "phishing-tjek", clientVersion: "2.1" },
           threatInfo: {
             threatTypes: ["SOCIAL_ENGINEERING", "MALWARE", "UNWANTED_SOFTWARE"],
             platformTypes: ["ANY_PLATFORM"],

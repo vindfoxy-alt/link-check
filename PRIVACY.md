@@ -18,7 +18,7 @@ Phishing Tjek does not collect, store or send any personal data to the developer
 ## What contacts other services
 
 - **Short links:** when you check a short link (e.g. bit.ly), the extension asks that service where the link leads, without opening the page. The service can see your IP address, just as if you had clicked the link. No cookies are sent.
-- **Google Safe Browsing (off by default):** only if you add your own API key in the settings, the addresses of pages you open and links you check are sent to Google to check them against Google's list of dangerous sites. [Google's privacy policy](https://policies.google.com/privacy) applies. Remove the key to turn it off.
+- **Google Safe Browsing (off by default):** only if you tick **Use Google Safe Browsing** in the settings (or add your own API key), the addresses of pages you open and links you check are sent to Google to check them against Google's list of dangerous sites. [Google's privacy policy](https://policies.google.com/privacy) applies. Untick the box to turn it off.
 
 ## Report to IT
 

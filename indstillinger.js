@@ -16,29 +16,58 @@ boks.addEventListener("change", async () => {
   setTimeout(() => { gemt.textContent = ""; }, 1500);
 });
 
-// Google Safe Browsing-nøgle (gemmes kun på denne computer)
+// Google Safe Browsing: flueben (bruger den indbyggede nøgle) eller brugerens egen nøgle
+const googleBoks = document.getElementById("brugGoogle");
 const noegleFelt = document.getElementById("noegle");
 const noegleStatus = document.getElementById("noegleStatus");
 
-function visNoegleStatus(noegle) {
-  noegleStatus.textContent = noegle ? t("noegleTil", "Slået til: der er gemt en nøgle.") : t("noegleFra", "Slået fra: ingen nøgle gemt.");
+async function visNoegleStatus() {
+  const gemt = await api.storage.local.get({ safeBrowsingNoegle: "", brugGoogle: false });
+  googleBoks.checked = gemt.brugGoogle || !!gemt.safeBrowsingNoegle;
+  googleBoks.disabled = !!gemt.safeBrowsingNoegle;              // egen nøgle = altid slået til
+  if (gemt.safeBrowsingNoegle) {
+    noegleStatus.textContent = t("noegleEgen", "Slået til med din egen nøgle.");
+  } else if (gemt.brugGoogle && INDBYGGET_NOEGLE) {
+    noegleStatus.textContent = t("noegleTil", "Slået til.");
+  } else if (gemt.brugGoogle) {
+    noegleStatus.textContent = t("noegleMangler", "Denne version har ingen indbygget nøgle. Indsæt din egen nøgle nedenfor.");
+  } else {
+    noegleStatus.textContent = t("noegleFra", "Slået fra.");
+  }
+}
+visNoegleStatus();
+
+// Firefox: bed om lov til at sende adresser til Google (browsingActivity i manifest.json).
+// Skal ske lige når brugeren klikker. Chrome har ikke denne type tilladelse.
+async function faaLovFraFirefox() {
+  if (!api.runtime.getBrowserInfo || !api.permissions || !api.permissions.request) return true;   // ikke Firefox
+  try {
+    return await api.permissions.request({ data_collection: ["browsingActivity"] });
+  } catch {
+    return true;   // ældre Firefox uden denne type tilladelse
+  }
 }
 
-api.storage.local.get({ safeBrowsingNoegle: "" }).then((gemt) => {
-  visNoegleStatus(gemt.safeBrowsingNoegle);
+googleBoks.addEventListener("change", async () => {
+  if (googleBoks.checked && !(await faaLovFraFirefox())) {
+    googleBoks.checked = false;                                  // brugeren sagde nej
+  }
+  await api.storage.local.set({ brugGoogle: googleBoks.checked });
+  visNoegleStatus();
 });
 
 document.getElementById("gemNoegle").addEventListener("click", async () => {
   const noegle = noegleFelt.value.trim();
   if (!noegle) return;
+  if (!(await faaLovFraFirefox())) return;
   await api.storage.local.set({ safeBrowsingNoegle: noegle });
   noegleFelt.value = "";
-  visNoegleStatus(noegle);
+  visNoegleStatus();
 });
 
 document.getElementById("fjernNoegle").addEventListener("click", async () => {
   await api.storage.local.remove("safeBrowsingNoegle");
-  visNoegleStatus("");
+  visNoegleStatus();
 });
 
 // IT-supportens e-mail til "Meld til IT"
