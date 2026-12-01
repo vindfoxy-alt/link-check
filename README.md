@@ -22,14 +22,11 @@ Browser extension that checks links for phishing. Paste a link, and it tells you
 4. Click **Load unpacked** and choose the unzipped `link-check-main` folder.
 5. Click the puzzle icon next to the address bar and pin **Phishing Tjek**.
 
-### Firefox
+### Firefox (desktop and Android)
 
-1. Download [phishing-tjek-firefox.zip](dist/phishing-tjek-firefox.zip). No need to unzip it.
-2. Go to `about:debugging` → **This Firefox** → **Load Temporary Add-on**.
-3. Choose the downloaded `phishing-tjek-firefox.zip`.
-4. If short links or red link frames do not work, open **Add-ons and themes** → **Phishing Tjek** → **Permissions**, and allow access to all websites.
+Install it from Mozilla's official add-on site: **[Phishing Tjek – Link Check on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/phishing-tjek-link-check/)**. Click **Add to Firefox**. It stays installed and updates itself when a new version is published.
 
-A temporary add-on is removed when Firefox closes, so repeat this next time. Installing it permanently requires Mozilla to sign it.
+Needs Firefox 140 or newer (Firefox for Android 142 or newer).
 
 ## Features
 
