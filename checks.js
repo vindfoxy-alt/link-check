@@ -4,7 +4,7 @@ const api = globalThis.browser ?? globalThis.chrome;
 // Indbygget Google Safe Browsing-nøgle, så brugerne ikke selv skal lave en.
 // Den bruges KUN, hvis brugeren selv sætter flueben i "Brug Google Safe Browsing" i indstillingerne.
 // Brug en nøgle, der kun må bruge Safe Browsing API (se guiden). Tom = ingen indbygget nøgle.
-const INDBYGGET_NOEGLE =AIzaSyCmNsyfvYt7H7RyP4Il3QpdeG34e9gW1g4 "";
+const INDBYGGET_NOEGLE = "AIzaSyCmNsyfvYt7H7RyP4Il3QpdeG34e9gW1g4";
 
 // Oversættelse: dansk står direkte i koden. Er browseren ikke dansk, hentes teksten
 // fra _locales/en/messages.json. {1}, {2} bliver erstattet med værdierne bagefter.
